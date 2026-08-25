@@ -15,7 +15,7 @@ function AiPanel({ item }) {
         try {
 
             const response = await fetch(
-                "http://localhost:5000/api/ai/recommend",
+                "https://kaartech-backend.onrender.com/api/ai/recommend",
                 {
                     method: "POST",
 
@@ -50,7 +50,7 @@ function AiPanel({ item }) {
         } catch (error) {
 
             setExplanation(
-                "Unable to reach the AI service. Is the backend running on port 5000?"
+                "Unable to reach the AI service."
             );
 
         }
@@ -90,6 +90,7 @@ function AiPanel({ item }) {
 
             <button
                 onClick={getAIExplanation}
+                disabled={loading}
             >
                 {loading
                     ? "Analyzing..."
@@ -98,8 +99,13 @@ function AiPanel({ item }) {
 
             {explanation && (
                 <div className="explanation">
+
                     <h3>AI Analysis</h3>
-                    <p>{explanation}</p>
+
+                    <p>
+                        {explanation}
+                    </p>
+
                 </div>
             )}
 
